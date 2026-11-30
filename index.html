@@ -3,78 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ámbito Web</title>
-<meta name="description" content="Ámbito Web: aplicaciones gratuitas de El Atajo IA y sus aplicaciones.">
+<title>Ámbito Web — Creamos la app para tu negocio</title>
+<meta name="description" content="Ámbito Web hace apps para Android y apps web (PWA) con IA integrada. Valen en Android y en iPhone, sin instalar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f6f8; color: #1c2733; line-height: 1.5; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
-  header { text-align: center; padding: 24px 0 8px; }
-  h1 { font-size: 44px; margin: 0; letter-spacing: -1px; }
-  .lema { font-size: 20px; color: #4a5a68; margin: 8px 0 0; }
-  .gratis { display: inline-block; margin-top: 14px; background: #0a7d4a; color: #fff; font-weight: 700; font-size: 18px; padding: 6px 18px; border-radius: 999px; }
-  h2 { font-size: 24px; margin: 36px 0 12px; }
-  .tarjetas { display: grid; gap: 14px; }
-  .tarjeta { background: #fff; border: 1px solid #dbe2e8; border-radius: 14px; padding: 20px; }
-  .tarjeta h3 { margin: 0 0 6px; font-size: 22px; }
-  .tarjeta p { margin: 0 0 12px; font-size: 18px; color: #3d4c59; }
-  .tarjeta a { font-size: 18px; font-weight: 700; color: #0b5fff; }
-  .tarjeta a.repo { display: block; margin-top: 6px; font-weight: 400; font-size: 16px; color: #4a5a68; }
-  .esquema { background: #fff; border: 1px solid #dbe2e8; border-radius: 14px; padding: 20px; font-size: 19px; text-align: center; }
-  .esquema .arriba { font-weight: 800; font-size: 24px; }
-  .esquema .abajo { margin-top: 10px; color: #3d4c59; }
-  footer { margin-top: 40px; text-align: center; color: #4a5a68; font-size: 17px; }
-  footer a { color: #0b5fff; }
+  :root{
+    --ink:#111111;
+    --muted:#5c5c5c;
+    --paper:#ffffff;
+    --line:#e8e8e8;
+    --yellow:#f5d500;
+    --dark:#121212;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* Hero con vídeo de fondo */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--dark);color:#fff;overflow:hidden}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.72) 100%)}
+  .hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:64px}
+  .hero .marca{margin:0 0 56px}
+  .hero .marca img{display:block;height:76px;width:auto}
+  .eyebrow{font-size:1rem;font-weight:600;color:#f0f0f0;margin:0 0 16px}
+  h1{font-size:clamp(2.75rem,8vw,5.25rem);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:0 0 24px;max-width:12ch}
+  .hero p.lead{font-size:clamp(1.125rem,2.4vw,1.375rem);line-height:1.55;max-width:34ch;margin:0 0 32px;color:#f2f2f2}
+  .cta{display:inline-block;background:var(--yellow);color:#111;text-decoration:none;font-weight:800;font-size:1.125rem;padding:16px 32px;border-radius:999px}
+  .cta:hover{background:#ffe14d}
+  .hero .nota{margin:20px 0 0;font-size:.95rem;color:#d8d8d8}
+
+  section{padding:88px 0}
+  h2{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 16px}
+  .statement p{font-size:1.25rem;max-width:56ch;margin:0;color:var(--muted)}
+  .statement p strong{color:var(--ink)}
+
+  .apps h2{margin-bottom:8px}
+  .apps .intro{color:var(--muted);margin:0 0 40px;max-width:56ch}
+  .app{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between;padding:28px 0;border-top:1px solid var(--line)}
+  .app:last-of-type{border-bottom:1px solid var(--line)}
+  .app h3{font-size:1.375rem;margin:0}
+  .app p{margin:0;color:var(--muted);max-width:52ch;flex:1 1 320px}
+  .app .links{display:flex;gap:20px;flex-wrap:wrap}
+  .app .links a{font-weight:600;text-decoration-thickness:2px;text-underline-offset:4px}
+  .app .links a:hover{color:#000}
+
+  .canal{background:#fafafa;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .canal p{color:var(--muted);max-width:56ch;margin:0 0 24px}
+  .canal a{font-weight:600;text-decoration-thickness:2px;text-underline-offset:4px}
+
+  .cierre{text-align:left}
+  .cierre h2{font-size:clamp(2.25rem,6vw,3.5rem)}
+  .cierre p{color:var(--muted);max-width:52ch;margin:0 0 8px}
+  .cierre a{font-weight:600}
+
+  footer{padding:40px 0 48px;color:var(--muted);font-size:.95rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center}
+  .logo-pie{height:26px;width:auto;display:block}
+  footer a{color:var(--ink)}
+
+  @media (prefers-reduced-motion: reduce){
+    .hero video{display:none}
+    .hero{background:#121212 url("poster.jpg") center/cover no-repeat}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:640px){
+    section{padding:64px 0}
+    .hero .marca{margin-bottom:40px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Ámbito Web</h1>
-    <p class="lema">Aplicaciones gratuitas, sin instalar.</p>
-    <span class="gratis">Gratis</span>
-  </header>
 
-  <h2>Cómo se organiza</h2>
-  <div class="esquema">
-    <div class="arriba">Ámbito Web</div>
-    <div class="abajo">El Atajo IA &nbsp;·&nbsp; Corazón Fuerte &nbsp;·&nbsp; Ticket a ticket &nbsp;·&nbsp; Tu Oficina Online</div>
+<header class="hero">
+  <video autoplay muted loop playsinline poster="poster.jpg" aria-hidden="true">
+    <source src="fondo.mp4" type="video/mp4">
+  </video>
+  <div class="velo" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="marca"><img src="logo-circulo.png" alt="Ámbito Web" width="81" height="76"></p>
+    <p class="eyebrow">Plataforma para autónomos y pymes</p>
+    <h1>Creamos la app para tu negocio.</h1>
+    <p class="lead">Apps para Android y para el móvil, con IA que trabaja por ti. Valen en Android y en iPhone, sin instalar.</p>
+    <a class="cta" href="#apps">Ver las apps</a>
+    <p class="nota">Sin instalar · Algunas gratis y otras de pago</p>
   </div>
+</header>
 
-  <h2>El canal</h2>
-  <div class="tarjetas">
-    <div class="tarjeta">
-      <h3>El Atajo IA</h3>
-      <p>Noticias de inteligencia artificial en píldoras cortas, en YouTube.</p>
+<main>
+  <section class="statement">
+    <div class="wrap">
+      <h2>Te damos ventaja sobre la competencia.</h2>
+      <p><strong>Muestra tus servicios, envía ofertas, fideliza a tus clientes.</strong> Nuestras apps hacen el trabajo pesado con IA integrada, para que tú te ocupes de tu negocio.</p>
+    </div>
+  </section>
+
+  <section class="apps" id="apps">
+    <div class="wrap">
+      <h2>Las aplicaciones</h2>
+      <p class="intro">Tres apps ya hechas, listas para usar. Sin instalar, desde el navegador, en Android y en iPhone.</p>
+
+      <article class="app">
+        <h3>Corazón Fuerte</h3>
+        <p>Apunta tu tensión, tus pastillas y tus paseos, y ver cómo vas.</p>
+        <div class="links">
+          <a href="https://corazon-fuerte.pages.dev/">Abrir Corazón Fuerte</a>
+          <a href="https://github.com/ElAtajoIA/corazon-fuerte">Código en GitHub</a>
+        </div>
+      </article>
+
+      <article class="app">
+        <h3>Ticket a ticket</h3>
+        <p>Foto al ticket y gastos claros, por categorías, tienda y producto.</p>
+        <div class="links">
+          <a href="https://ticket-a-ticket.pages.dev/">Abrir Ticket a ticket</a>
+          <a href="https://github.com/ElAtajoIA/ticket-a-ticket">Código en GitHub</a>
+        </div>
+      </article>
+
+      <article class="app">
+        <h3>Tu Oficina Online</h3>
+        <p>Tu oficina en el bolsillo: citas, clientes, mensajes y facturas.</p>
+        <div class="links">
+          <a href="https://tu-oficina-online-by-el-atajo-ia.pages.dev/">Abrir Tu Oficina Online</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="canal">
+    <div class="wrap">
+      <h2>El canal</h2>
+      <p><strong>El Atajo IA.</strong> Noticias de inteligencia artificial en píldoras cortas, en YouTube.</p>
       <a href="https://www.youtube.com/@El_AtajoIA">Ver el canal en YouTube</a>
     </div>
-  </div>
+  </section>
 
-  <h2>Las aplicaciones</h2>
-  <div class="tarjetas">
-    <div class="tarjeta">
-      <h3>Corazón Fuerte</h3>
-      <p>Para apuntar la tensión, las pastillas y los paseos, y ver cómo vas.</p>
-      <a href="https://corazon-fuerte.pages.dev/">Abrir Corazón Fuerte</a>
-      <a class="repo" href="https://github.com/ElAtajoIA/corazon-fuerte">Código en GitHub</a>
+  <section class="cierre">
+    <div class="wrap">
+      <h2>¿Te atreves?</h2>
+      <p>Escríbenos y lo vemos juntos.</p>
+      <a href="mailto:ofertakasnet@gmail.com">ofertakasnet@gmail.com</a>
     </div>
-    <div class="tarjeta">
-      <h3>Ticket a ticket</h3>
-      <p>Foto del ticket y gastos por categorías, tienda y producto.</p>
-      <a href="https://ticket-a-ticket.pages.dev/">Abrir Ticket a ticket</a>
-      <a class="repo" href="https://github.com/ElAtajoIA/ticket-a-ticket">Código en GitHub</a>
-    </div>
-    <div class="tarjeta">
-      <h3>Tu Oficina Online</h3>
-      <p>La oficina en el bolsillo para autónomos: citas, clientes, mensajes y facturas.</p>
-      <a href="https://tu-oficina-online-by-el-atajo-ia.pages.dev/">Abrir Tu Oficina Online</a>
-    </div>
-  </div>
+  </section>
+</main>
 
-  <footer>
-    <p>Contacto: <a href="mailto:ofertakasnet@gmail.com">ofertakasnet@gmail.com</a></p>
-    <p>Ámbito Web — Gratis.</p>
-  </footer>
-</div>
+<footer>
+  <div class="wrap">
+    <img class="logo-pie" src="logo-texto.png" alt="Ámbito Web">
+    <a href="mailto:ofertakasnet@gmail.com">ofertakasnet@gmail.com</a>
+  </div>
+</footer>
+
 </body>
 </html>
