@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corazón Fuerte — Apunta tus paseos, tu tensión y tus pastillas</title>
+<meta name="description" content="Corazón Fuerte, de Ámbito Web: apunta tus paseos, tu tensión y tu pulso, tus pastillas y tu comida, mira cómo vas y lleva el informe a tu médico. Gratis. En pruebas en Google Play.">
+<meta property="og:title" content="Corazón Fuerte — Ámbito Web">
+<meta property="og:description" content="Apunta tus paseos, tu tensión y tus pastillas. Y mira cómo vas, día a día.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../logo-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#fdf8f1;
+    --card:#ffffff;
+    --sand:#f6e7d8;
+    --ink:#261712;
+    --muted:#5d4a42;
+    --red:#8a1e22;
+    --red-dark:#6e171b;
+    --red-band:#8a1e22;
+    --footer-bg:#221210;
+    --footer-text:#e8dcd4;
+    --line:#e5d5c5;
+    --green:#1e7a34;
+    --amber:#b97a00;
+    --dot-red:#b42318;
+    --ease-out:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box}
+  html{font-size:19px;scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Atkinson Hyperlegible",Verdana,Geneva,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--red)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  img{display:block;max-width:100%}
+  h1,h2,h3{color:var(--ink);line-height:1.12;margin:0}
+  p{margin:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:16px;top:-60px;background:var(--red);color:#ffffff;font-weight:700;padding:12px 20px;border-radius:8px;z-index:10;text-decoration:none;transition:top 200ms var(--ease-out)}
+  .skip:focus{top:12px;color:#ffffff}
+
+  /* Barra superior */
+  .topbar{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+  .topbar .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.05rem;min-height:44px}
+  .topbar .marca img{height:44px;width:auto}
+
+  /* Hero: texto centrado y el móvil en arco sobre banda roja */
+  .hero{background:var(--paper);color:var(--ink);text-align:center;padding:72px 0 0}
+  .hero .eyebrow{font-size:1rem;font-weight:700;color:var(--red);margin:0 0 16px}
+  .hero h1{font-size:clamp(2.9rem,8vw,4.6rem);line-height:1.05;margin:0 0 20px;letter-spacing:-.01em}
+  .hero .lead{font-size:clamp(1.2rem,2.6vw,1.45rem);line-height:1.5;color:var(--muted);max-width:30ch;margin:0 auto 12px}
+  .hero .gratis{display:inline-block;background:var(--sand);color:var(--ink);font-weight:700;font-size:1rem;padding:6px 16px;border-radius:999px;margin:0 0 32px}
+  .hero .acciones{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;margin:0 0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;background:var(--red);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.1rem;padding:16px 34px;border-radius:999px;border:2px solid var(--red);transition:background-color 200ms var(--ease-out),transform 200ms var(--ease-out)}
+  .btn-secundario{background:var(--card);color:var(--red)}
+  .hero .play{display:inline-block}
+  .hero .play img{height:56px;width:auto}
+  .hero .nota-pruebas{font-size:1rem;color:var(--muted);max-width:44ch;margin:0 auto 56px}
+  .hero .nota-pruebas strong{color:var(--ink)}
+  .hero-banda{background:var(--red-band);color:#ffffff;padding:64px 24px 0}
+  .hero-banda .marco{margin:0 auto;max-width:360px;border-radius:48px 48px 24px 24px;overflow:hidden;background:#ffffff;box-shadow:0 24px 48px rgba(0,0,0,.28)}
+  .hero-banda .marco img{width:100%;height:auto;transition:transform 300ms var(--ease-out)}
+  .hero > *{animation:entrada 300ms var(--ease-out) both}
+  .hero .lead{animation-delay:60ms}
+  .hero .gratis{animation-delay:120ms}
+  .hero .acciones{animation-delay:180ms}
+  .hero .nota-pruebas{animation-delay:240ms}
+  @keyframes entrada{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Secciones */
+  section{padding:88px 0}
+  section h2{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 16px}
+  .intro{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 40px}
+
+  /* Qué apunta: 4 tarjetas */
+  .apunta{background:var(--paper);color:var(--ink)}
+  .tarjetas{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .tarjeta{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:32px 28px;transition:transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out)}
+  .tarjeta h3{font-size:1.5rem;line-height:1.2;margin:0 0 8px}
+  .tarjeta p{font-size:1.1rem;color:var(--muted);margin:0}
+  .semaforo{display:flex;gap:10px;margin:0 0 16px}
+  .semaforo span{width:26px;height:26px;border-radius:50%;background:var(--green)}
+  .semaforo span:nth-child(2){background:var(--amber)}
+  .semaforo span:nth-child(3){background:var(--dot-red)}
+
+  /* Cómo se usa: banda arena, números grandes */
+  .uso{background:var(--sand);color:var(--ink)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;margin:0;padding:0}
+  .pasos li{background:var(--card);color:var(--ink);border-radius:20px;padding:32px 28px}
+  .pasos .num{display:block;font-size:3.2rem;line-height:1;font-weight:700;color:var(--red);margin:0 0 16px}
+  .pasos h3{font-size:1.5rem;line-height:1.2;margin:0 0 8px}
+  .pasos p{font-size:1.1rem;color:var(--muted);margin:0}
+
+  /* Informe */
+  .informe{background:var(--paper);color:var(--ink)}
+  .informe .intro{margin-bottom:32px}
+  .formatos{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin:0;padding:0}
+  .formatos li{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px 28px;font-size:1.25rem;font-weight:700}
+  .formatos li span{display:block;font-weight:400;font-size:1.05rem;color:var(--muted);margin-top:4px}
+
+  /* La frase honesta */
+  .honesto{background:var(--paper);color:var(--ink);padding-top:0}
+  .honesto .caja{background:var(--card);color:var(--ink);border:2px solid var(--red);border-left-width:10px;border-radius:16px;padding:32px 32px}
+  .honesto p{font-size:1.3rem;line-height:1.5;font-weight:700;margin:0}
+
+  /* Cierre: banda roja */
+  .cierre{background:var(--red-band);color:#ffffff;text-align:center;padding:88px 0}
+  .cierre h2{color:#ffffff;font-size:clamp(2rem,5vw,3rem);margin:0 0 12px}
+  .cierre p{color:#fbe9e7;font-size:1.2rem;margin:0 0 28px}
+  .cierre a.mail{display:inline-block;color:#ffffff;font-weight:700;font-size:1.3rem;min-height:56px;padding:12px 8px;text-decoration-thickness:2px;text-underline-offset:5px}
+  .cierre a.mail:focus-visible{outline-color:#ffffff}
+  .cierre .btn{background:#ffffff;color:var(--red);border-color:#ffffff}
+
+  footer{background:var(--footer-bg);color:var(--footer-text);padding:40px 0 48px;font-size:1rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+  footer .marca-pie{display:flex;align-items:center;gap:12px;color:#ffffff;text-decoration:none;font-weight:700;min-height:44px}
+  footer .marca-pie img{height:34px;width:auto}
+  footer a{color:#ffffff}
+
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-1px)}
+    .btn-secundario:hover{background:var(--sand);color:var(--red-dark)}
+    .cierre .btn:hover{background:#fbe9e7;color:var(--red-dark);border-color:#fbe9e7}
+    .tarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(38,23,18,.12)}
+    .hero .play img{transition:transform 200ms var(--ease-out)}
+    .hero .play:hover img{transform:scale(1.04)}
+    .hero-banda .marco:hover img{transform:scale(1.02)}
+    .topbar .marca:hover{color:var(--red-dark)}
+  }
+  .btn:active{transform:translateY(1px) scale(.99)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .hero > *{animation:none}
+    .btn,.tarjeta,.hero .play img,.hero-banda .marco img{transition:none}
+  }
+  @media (max-width:900px){
+    section{padding:64px 0}
+    .tarjetas{grid-template-columns:1fr}
+    .pasos{grid-template-columns:1fr}
+    .hero{padding-top:56px}
+    .hero-banda{padding-top:48px}
+    .hero-banda .marco{max-width:320px}
+  }
+  @media (max-width:600px){
+    html{font-size:18px}
+    .wrap{padding:0 20px}
+    .topbar .marca span{display:none}
+    .hero .acciones{flex-direction:column;align-items:center}
+    .hero .acciones .btn{width:100%}
+    .hero .play img{height:56px}
+    .tarjeta,.pasos li{padding:28px 24px}
+    .honesto .caja{padding:28px 24px}
+  }
+</style>
+</head>
+<body>
+<!-- Deal: kind software (app landing, calm for over-60s). Palette: warm white #FDF8F1, one deep red #8A1E22, warm ink, one sand tint, one red band. Type: Atkinson Hyperlegible only, weight/size contrast. Hero: stacked centre, phone in an arched frame rising out of a full-width deep-red band. Moments: (1) arched phone over the red band; (2) traffic-light trio in the food card; (3) oversized red step numerals. -->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../logo-circulo.png" alt="" width="47" height="44"><span>Ámbito Web</span></a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="hero" aria-labelledby="t-corazon">
+    <div class="wrap">
+      <p class="eyebrow">Ámbito Web</p>
+      <h1 id="t-corazon">Corazón Fuerte</h1>
+      <p class="lead">Apunta tus paseos, tu tensión y tus pastillas. Y mira cómo vas, día a día.</p>
+      <p><span class="gratis">Gratis</span></p>
+      <div class="acciones">
+        <a class="btn" href="https://corazon-fuerte.pages.dev/" target="_blank" rel="noopener">Abrir en la web</a>
+        <a class="play" href="https://play.google.com/apps/testing/com.ambitoweb.corazonfuerte" target="_blank" rel="noopener" aria-label="Corazón Fuerte en pruebas en Google Play"><img src="../badge-play.png" alt="En pruebas en Google Play" width="168" height="65"></a>
+      </div>
+      <p class="nota-pruebas"><strong>En pruebas en Google Play.</strong> Corazón Fuerte está en pruebas y se instala desde su enlace de Google Play.</p>
+    </div>
+    <div class="hero-banda">
+      <figure class="marco">
+        <img src="../app-corazon.png" alt="Corazón Fuerte en el móvil: tu día, con las pastillas, la tensión y el paseo" width="390" height="844">
+      </figure>
+    </div>
+  </section>
+
+  <section class="apunta" aria-labelledby="t-apunta">
+    <div class="wrap">
+      <h2 id="t-apunta">Qué apunta</h2>
+      <p class="intro">Todo en un sitio. Con letra grande y pasos cortos.</p>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <h3>Paseos</h3>
+          <p>Apunta cuánto andas cada día.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Tensión y pulso</h3>
+          <p>Apunta tu tensión y tu pulso.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Pastillas</h3>
+          <p>Tu pastillero: qué tomas y cuándo. Para que no se te pase ninguna.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="semaforo" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3>Comida con semáforo</h3>
+          <p>La comida, en verde, ámbar y rojo. Se ve de un vistazo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="uso" aria-labelledby="t-uso">
+    <div class="wrap">
+      <h2 id="t-uso">Cómo se usa</h2>
+      <p class="intro">Tres pasos. Nada más.</p>
+      <ol class="pasos">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Apunta</h3>
+          <p>Anota tu paseo, tu tensión y tus pastillas.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Mira cómo vas</h3>
+          <p>La app te enseña cómo vas, en claro.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Lleva el informe al médico</h3>
+          <p>Enseña el informe en tu próxima visita.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="informe" aria-labelledby="t-informe">
+    <div class="wrap">
+      <h2 id="t-informe">El informe para el médico</h2>
+      <p class="intro">La app prepara un informe con tus datos. Lo llevas como quieras.</p>
+      <ul class="formatos">
+        <li>En PDF<span>Para imprimir o guardar.</span></li>
+        <li>Por WhatsApp<span>Para mandarlo en un mensaje.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="honesto" aria-label="Aviso importante">
+    <div class="wrap">
+      <div class="caja">
+        <p>La app no mide nada ni da consejos de salud: todo lo apuntas tú, y el paseo, los límites y qué hacer si te duele el pecho los pone tu médico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="t-cierre">
+    <div class="wrap">
+      <h2 id="t-cierre">¿Tienes dudas?</h2>
+      <p>Escríbenos y te ayudamos.</p>
+      <a class="btn" href="https://corazon-fuerte.pages.dev/" target="_blank" rel="noopener">Abrir en la web</a>
+      <br>
+      <a class="mail" href="mailto:ambitowebes@gmail.com">ambitowebes@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca-pie" href="../"><img src="../logo-circulo.png" alt="" width="36" height="34">Ámbito Web</a>
+    <a href="mailto:ambitowebes@gmail.com">ambitowebes@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
