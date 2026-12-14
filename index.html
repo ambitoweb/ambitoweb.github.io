@@ -92,6 +92,7 @@
      en un hueco, nunca a mitad de una línea de texto. */
   .tarjeta img.foto-corazon{object-position:50% 48%}
   .tarjeta img.foto-ticket{object-position:50% 100%}
+  .tarjeta img.foto-acompaname{object-fit:contain;background:#ffd500}
   .tarjeta:hover img.foto{transform:scale(1.02)}
   .tarjeta .cuerpo{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
   .tarjeta h3{font-size:1.5rem;margin:0}
@@ -216,10 +217,7 @@
 
         <article class="tarjeta">
           <div class="foto-wrap">
-            <div class="panel-pronto" role="img" aria-label="Acompáñame, próximamente">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#111111"/><circle cx="12" cy="10" r="2.8" fill="#ffd500"/></svg>
-              <span class="nombre display">Acompáñame</span>
-            </div>
+            <img class="foto foto-acompaname" src="acompaname.png" alt="Acompáñame: tu familia te acompaña cuando sales a andar">
           </div>
           <div class="cuerpo">
             <span class="pronto">Próximamente</span>
