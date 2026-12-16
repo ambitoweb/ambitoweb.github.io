@@ -1,0 +1,23 @@
+# Ámbito Web
+
+> Creamos apps que nos faciliten el día a día. Apps a medida con
+> inteligencia artificial, fáciles de usar y hechas a medida para ti.
+> Dinos qué necesitas y lo hacemos. Contacto: info@ambitoweb.es
+
+## Apps
+
+- [Corazón Fuerte](https://corazonfuerte.app.ambitoweb.es/): registra la
+  pauta de andar, la tensión y el pulso, el pastillero y qué hacer ante
+  un dolor en el pecho. Los datos quedan en el Google Drive de cada
+  usuario. No da consejos de salud: recoge datos y hace seguimiento
+  personal; la pauta la pone el médico de cada uno.
+- [Ticket a ticket](https://ticket.app.ambitoweb.es/): foto de un ticket
+  de compra y la app lo pasa a tabla, con totales y gráficos por
+  categorías, para ver en qué se va el dinero.
+- [Tu Oficina Online](https://oficina.app.ambitoweb.es/): oficina
+  virtual para autónomos: clientes, agenda, mensajes, pedidos y
+  recordatorios sin contratar a nadie.
+- [Fichar Horario](https://ficharhorario.app.ambitoweb.es/): control
+  horario de trabajadores para empresas pequeñas.
+- [Acompáñame](https://acompaname.ambitoweb.es/): una persona camina y
+  las que ella elija pueden ver dónde está y acompañarla.
